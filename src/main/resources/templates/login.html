@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outflow</title><link rel="stylesheet" href="/style.css"></head>
+<body class="auth">
+<main class="login">
+<div class="brand"><i></i>Outflow</div>
+<h1>Sign in</h1>
+<p th:if="${param.error}" role="alert">Check your username and password.</p>
+<p th:if="${param.created}">Account created. Sign in below.</p>
+<p th:if="${param.invalid}" role="alert">Choose a different username and check the password requirements.</p>
+<form th:action="@{/login}" method="post">
+<label>Username<input required name="username" autocomplete="username"></label>
+<label>Password<input required name="password" type="password" autocomplete="current-password"></label>
+<button>Sign in</button></form>
+<details th:open="${param.invalid != null}"><summary>Create an account</summary>
+<form th:action="@{/register}" method="post">
+<label>Username (3–32 lowercase letters, digits or _)<input required name="username" pattern="[a-z0-9_]{3,32}"></label>
+<label>Password (10+ characters, max 72 bytes)<input required minlength="10" type="password" name="password" autocomplete="new-password"></label>
+<button>Create account</button></form></details>
+<a class="demo" href="/demo">Explore demo data →</a></main></body></html>

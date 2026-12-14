@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="|${view} · Outflow|">Outflow</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside><div class="brand"><i></i>Outflow</div><nav></nav>
+<a class="demo" th:if="${demo}" href="/login">Demo · Sign in</a><form th:unless="${demo}" th:action="@{/logout}" method="post"><span th:text="${owner}"></span><button>Sign out</button></form></aside>
+<main>
+<header><h1 th:text="${view}"></h1><div id="actions"></div></header>
+<p th:if="${param.invalid}" role="alert">Check the amount, description and date, then try again.</p>
+<div id="page"><section th:unless="${demo}">Monthly expenses <strong th:text="|₹${spending}|"></strong></section></div>
+<noscript>Enable JavaScript to use the interactive ledger.</noscript>
+</main>
+<dialog><div id="editor"></div></dialog>
+<script th:inline="javascript">
+const state = {
+ demo: [[${demo}]], history: [[${history}]], month: [[${month}]], today: [[${today}]], view: [[${view}]],
+ categories: [[${categories}]], bills: [[${bills}]], budgets: [[${budgets}]],
+ linked: [[${linked}]], token: [[${_csrf.token}]]
+};
+</script>
+<script src="/app.js"></script>
+</body></html>
